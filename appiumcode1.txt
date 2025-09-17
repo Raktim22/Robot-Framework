@@ -1,0 +1,123 @@
+ElementsandKeywordsTestCase
+    
+    Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk  appPackage=com.example.myapplication    appActivity=com.example.myapplication.MainActivity
+    AppiumLibrary.Click Element    id=practice
+     
+    //AppiumLibrary.Element Attribute Should Match     id=submit      text    Submit  
+    //AppiumLibrary.Element Should Be Enabled    id=submit
+   // AppiumLibrary.Element Should Be Visible    id=submit
+    
+   // AppiumLibrary.Text Should Be Visible    Submit
+    
+    AppiumLibrary.Element Name Should Be    id=submit      Submit 
+    //AppiumLibrary.Click Element    id=submit
+    AppiumLibrary.Long Press    id=submit
+    AppiumLibrary.Swipe By Percent       10    90    80    90
+    
+    AppiumLibrary.Page Should Contain Element     xpath=//*[@text="Submit"]
+   // AppiumLibrary.Page Should Contain Text     Flight
+    //AppiumLibrary.Page Should Not Contain Text     Random Flight
+    AppiumLibrary.Page Should Not Contain Element     xpath=//*[@text="Random"]
+    
+    ${txt}    AppiumLibrary.Get Text        editText1
+    Log to Console    ${txt}
+    
+    AppiumLibrary.Clear Text        editText1
+    AppiumLibrary.Hide Keyboard 
+    
+    AppiumLibrary.Input Text    id=editText1    ngendigital
+    AppiumLibrary.Hide Keyboard
+    AppiumLibrary.Input Password    id=editText2    abc123
+    AppiumLibrary.Hide Keyboard
+    
+
+    AppiumLibrary.Click Text    Switch
+    
+    ${sId}    AppiumLibrary.Get Appium SessionId    
+    Log to Console    ${sId}    
+    
+    ${name}    AppiumLibrary.Get Capability   platformName
+    Log to Console    ${name}
+    
+    ${version}    AppiumLibrary.Get Capability   platformVersion
+    Log to Console    ${version}
+    
+    ${device}    AppiumLibrary.Get Capability   deviceName
+    Log to Console    ${device}
+    
+    ${context}    AppiumLibrary.Get Current Context
+    Log to Console    ${context}
+    
+    AppiumLibrary.Click Element    id=checkBox    
+
+    AppiumLibrary.Click Element    id=radioButtonFlight
+    AppiumLibrary.Click Element    id=radioButtonFlightHotel
+    
+    AppiumLibrary.Element Should Contain Text    id=editText1    ngendigital
+    
+    AppiumLibrary.Element Text Should Be    id=editText1    ngendigital
+    
+    AppiumLibrary.Element Should Not Contain Text    id=editText1    randomtext
+    
+    ${txt}    AppiumLibrary.Get Element Attribute    id=editText1    text
+    Log to Console    ${txt}
+    4
+    
+    ${size}    AppiumLibrary.Get Element Size    id=editText1
+    Log to Console    ${size}
+    
+    ${location}    AppiumLibrary.Get Element Location    id=submit
+    Log to Console    ${location}
+    
+    AppiumLibrary.Click Element At Coordinates    230    651
+    AppiumLibrary.Close Application 
+    
+LocatorTestCase
+    
+    Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk  appPackage=com.example.myapplication    appActivity=com.example.myapplication.MainActivity
+    
+    #Use ID
+    AppiumLibrary.Click Element      id=practice
+    #Using Xpath
+    #AppiumLibrary.Click Element      //*[@text="Submit"]
+    #AppiumLibrary.Click Element      xpath=//*[@text="Submit"]
+    
+    AppiumLibrary.Wait Until Element is Visible    id=submit
+   
+     
+    ${count}     AppiumLibrary.Get Matching Xpath Count      //*[contains(@text,"Flight")]
+    Log to Console    ${count}
+    
+    AppiumLibrary.XPath Should Match X Times      //*[contains(@text,"Flight")]    2
+    
+    #AppiumLibrary.Scroll Down    id=table1
+    #Retrieve the Prime Minster of Canada from the table
+    ${tabvalue}    AppiumLibrary.Get Text    //*[contains(@text,"Canada")]/following-sibling::*[1]
+    Log To Console    ${tabvalue}
+    #Another way
+    ${tabvalue}    AppiumLibrary.Get Text    //*[contains(@text,"Canada")]/../*[2]
+    Log To Console    ${tabvalue}
+    #Retrieve the country before India from the table
+    ${tabvalue}    AppiumLibrary.Get Text    //*[contains(@text,"India")]/../preceding-sibling::*[1]/*[1]
+    Log To Console    ${tabvalue}
+    #Retrieve the last country from the table
+    ${tabvalue}    AppiumLibrary.Get Text    //*[contains(@text,"Country")]/../../*[last()]/*[1]
+    Log To Console    ${tabvalue}
+   
+    
+    
+    AppiumLibrary.Close Application 
+    
+
+WebViewTestCase
+    
+    Open Appliction    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk  appPackage=com.example.myapplication    appActivity=com.example.myapplication.MainActivity
+    
+    AppiumLibrary.Click Element     id=weblogin
+    
+    Sleep     10s
+    
+    @{all_contexts}=     AppiumLibrary.get contexts
+    
+    switch to context       @{all_contexts}[1]
+    

@@ -1,0 +1,11 @@
+Red Editor Installation
+
+Step 1) Open Eclipse
+Step 2) Help->Eclipse MarketPlace->Red Editor
+Step 3)Restart Eclipse after installation
+
+Robot Framework Installation
+
+https://pypi.org/project/robotframework/
+Or 
+python -m pip install robotframework

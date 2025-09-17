@@ -1,0 +1,193 @@
+***Settings***
+
+Library     AppiumLibrary
+Documentation    This is my Test Suite. *This should be in bold* and this _in italics_.
+Force Tags    Login1
+Test Timeout    1 hour
+Resource    MyKeywords.robot
+Resource    UsefulKeywords.robot
+*** Variable ***
+${MyfirstVariable}    Bharat
+${MySecondVar}    Malik
+@{List1}    Bharat Malik    Robot Framework
+&{Dict1}    Username=Bharat    Password=Malik
+*** Test Cases ***
+MyFirstTestCase
+   [Timeout]    1 min
+    Log    Hello    
+    Should Not Be Equal As Strings    ${MyFirstVariable}    ${MySecondVar}
+    Should Not Be Equal As Strings    @{List1}[0]    @{List1}[1]
+    Should Not Be Equal As Strings    &{Dict1}[Username]    &{Dict1}[Password]
+    MyKeywords.Openandclosebrowser
+Second
+    
+    Log    Bharat
+    
+FirstAppium
+    Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication
+    AppiumLibrary.Click Element    id=practice    
+    AppiumLibrary.Click Element    id=submit
+    AppiumLibrary.Element Should Be Enabled    id=submit 
+    AppiumLibrary.Element Should Be Visible    id=submit
+    AppiumLibrary.Text Should Be Visible    Submit    
+    AppiumLibrary.Element Attribute Should Match    id=submit    text    Submit    
+RadioButton
+    Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication
+     AppiumLibrary.Click Element    id=practice    
+    AppiumLibrary.Click Element    id=radioButtonFlight
+    AppiumLibrary.Page Should Contain Text    Flight    
+    AppiumLibrary.Click Element    id=radioButtonFlightHotel
+    AppiumLibrary.Element Should Be Enabled    id=radioButtonFlight    
+    AppiumLibrary.Page Should Not Contain Text    Flight1    
+EditText
+    Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication
+    AppiumLibrary.Click Element    id=practice
+    AppiumLibrary.Page Should Contain Element    xpath=//*[@text="Name"]
+    ${text1}    AppiumLibrary.Get Text    editText1
+    Log To Console    ${text1}
+    AppiumLibrary.Clear Text    editText1
+    AppiumLibrary.Hide Keyboard
+    AppiumLibrary.Input Text    id=editText1    ngendigital
+    AppiumLibrary.Hide Keyboard
+    AppiumLibrary.Input Text    id=editText2    abc123
+    AppiumLibrary.Hide Keyboard
+ Table
+     Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication
+    AppiumLibrary.Click Element    id=practice
+    ${PMCANADA}    AppiumLibrary.Get Text    //*[contains(@text,"Canada")]/following-sibling::*[1]
+    Log to Console     ${PMCANADA}
+    ${PMCANADA2}    AppiumLibrary.Get Text    //*[contains(@text,"Canada")]/../*[2]
+    Log to Console    ${PMCANADA2}
+     ${Countrybeforeindia}    AppiumLibrary.Get Text    //*[contains(@text,"India")]/../preceding-sibling::*[1]/*[1]
+     Log to Console     ${Countrybeforeindia}
+     ${LastCountry}    AppiumLibrary.Get Text     //*[contains(@text,"Country")]/../../*[last()]/*[1]
+     Log to Console     ${LastCountry}    
+ Drop Down
+       Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication
+    AppiumLibrary.Click Element    id=practice
+    AppiumLibrary.Click Element    id=spinnerFrom
+    Sleep    2    
+    AppiumLibrary.Click Element    xpath=//*[@text="BMW"]
+    Sleep    1
+    AppiumLibrary.Click Element    id=toggleButton
+    AppiumLibrary.Click Text    Switch    
+    AppiumLibrary.Click Element    id=checkBox
+    
+Miscellaneous Keyword
+    Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication
+    AppiumLibrary.Click Element    id=practice
+    AppiumLibrary.Long Press    id=submit    
+    ${Location}    AppiumLibrary.Get Element Location    id=submit    
+    Log To Console    ${Location}
+    AppiumLibrary.Click Element At Coordinates    230    651
+    ${Count}    AppiumLibrary.Get Matching Xpath Count    //*[contains(@text,"Flight")]
+    Log To Console    ${Count}
+    ${ID}    Get Appium SessionId 
+    Log    ${ID}
+    ${PlatformName}    Get Capability    platformName
+    Log      ${PlatformName}       
+    ${Version}    Get Capability    platformVersion
+    Log    ${Version}
+    ${Device}    Get Capability    deviceName
+    Log    ${Device}  
+    ${Context}    AppiumLibrary.Get Current Context
+    Log  ${Context}
+    
+Login_Invalid Username
+     Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication   
+     AppiumLibrary.Click Element    id=login
+     AppiumLibrary.Input Text    id=username    supportx@ngendigital.com
+     AppiumLibrary.Input Password    id=password    abc123
+     Hide Keyboard    
+     AppiumLibrary.Click Element    id=signIn    
+     AppiumLibrary.Element Should Contain Text    id=errorText    Invalid Username    
+Login_NoUsername
+    Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication   
+     AppiumLibrary.Click Element    id=login
+  #   AppiumLibrary.Input Text    id=username    supportx@ngendigital.com
+     AppiumLibrary.Input Password    id=password    abc123
+     Hide Keyboard    
+     AppiumLibrary.Click Element    id=signIn    
+     AppiumLibrary.Element Should Contain Text    id=errorText    Please enter Username    
+Login_NoPassword
+    Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication   
+     AppiumLibrary.Click Element    id=login
+     AppiumLibrary.Input Text    id=username    support@ngendigital.com
+    # AppiumLibrary.Input Password    id=password    abc123
+     Hide Keyboard    
+     AppiumLibrary.Click Element    id=signIn    
+     AppiumLibrary.Element Should Contain Text    id=errorText    Please enter Password       
+ Login_NoUsernamenopassword
+     Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication   
+     AppiumLibrary.Click Element    id=login
+    # AppiumLibrary.Input Text    id=username    support@ngendigital.com
+    # AppiumLibrary.Input Password    id=password    abc123
+    # Hide Keyboard    
+     AppiumLibrary.Click Element    id=signIn    
+     AppiumLibrary.Element Should Contain Text    id=errorText    Please enter Username         
+Login_IncorrectPassword
+    Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication   
+     AppiumLibrary.Click Element    id=login
+    AppiumLibrary.Input Text    id=username    support@ngendigital.com
+    AppiumLibrary.Input Password    id=password    abc
+    Hide Keyboard    
+     AppiumLibrary.Click Element    id=signIn    
+     AppiumLibrary.Element Should Contain Text    id=errorText    Invalid Password
+     
+Login
+   Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication   
+     AppiumLibrary.Click Element    id=login
+    AppiumLibrary.Input Text    id=username    support@ngendigital.com
+    AppiumLibrary.Input Password    id=password    abc123
+    Hide Keyboard    
+     AppiumLibrary.Click Element    id=signIn 
+     AppiumLibrary.Page Should Contain Text    Fly with peace    
+     AppiumLibrary.Page Should Contain Element    id=login     
+EndtoEndTestcase
+    UsefulKeywords.Login
+    UsefulKeywords.Book
+    UsefulKeywords.Enter Flight details
+    UsefulKeywords.VerifyConfirmation
+     
+
+   
+   *** Setting ***
+Library    SeleniumLibrary
+Library    AppiumLibrary
+*** Keyword ***
+Open Browser
+    SeleniumLibrary.Open Browser    https://www.google.com    Chrome
+Login
+     Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk    appPackage=com.example.myapplication   
+     AppiumLibrary.Click Element    id=login
+    AppiumLibrary.Input Text    id=username    support@ngendigital.com
+    AppiumLibrary.Input Password    id=password    abc123
+    Hide Keyboard
+     AppiumLibrary.Click Element    id=signIn 
+Book
+    AppiumLibrary.Click Element    id=book 
+Enter Flight details
+      AppiumLibrary.Click Element    id=spinnerFrom
+      AppiumLibrary.Click Element    //*[@text="Toronto"]   
+     AppiumLibrary.Click Element    id=spinnerTo
+      AppiumLibrary.Click Element    //*[@text="Paris"]  
+        AppiumLibrary.Click Element    id=spinnerClass
+        AppiumLibrary.Click Element    //*[@text="Economy"]  
+       AppiumLibrary.Click Element    textStartDate
+       AppiumLibrary.Click Element    //android.view.View[@content-desc="04 December 2019"] 
+         AppiumLibrary.Click Element    button1
+        AppiumLibrary.Click Element    textEndDate
+       AppiumLibrary.Click Element    //android.view.View[@content-desc="22 December 2019"]
+        AppiumLibrary.Click Element    button1
+        AppiumLibrary.Click Element    radioButtonFlight
+        AppiumLibrary.Click Element    book_flight
+         AppiumLibrary.Click Element   price5
+      AppiumLibrary.Click Element      confirm_order
+ VerifyConfirmation
+    Sleep    3    
+      AppiumLibrary.Page Should Contain Text    Your flight is booked. Reservation number is CADX2214
+      AppiumLibrary.Element Attribute Should Match    id=checkedTextView    text    Your flight is booked. Reservation number is \\w{4}\\d{4}    regexp=True
+      AppiumLibrary.Element Attribute Should Match    id=checkedTextView    text    Your flight is booked. Reservation number is \.{8}    regexp=True   
+       AppiumLibrary.Element Attribute Should Match    id=checkedTextView    text    Your flight is booked. Reservation number is [^\\d]\\w+    regexp=True   
+      AppiumLibrary.Element Attribute Should Match    id=checkedTextView    text    Your flight is booked. Reservation number is \.*\\d$    regexp=True        
+                        

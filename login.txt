@@ -1,0 +1,126 @@
+Login_InvalidUsername    
+   Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk  appPackage=com.example.myapplication    appActivity=com.example.myapplication.MainActivity
+   AppiumLibrary.Click Element    id=login
+   AppiumLibrary.Input Text    id=username    supportx@ngendigital.com
+   AppiumLibrary.Input Text    id=password    abc123
+   Hide Keyboard  
+   AppiumLibrary.Click Element    id=signIn
+   AppiumLibrary.Element Should Contain Text    id=errorText    Invalid Username
+   
+Login_NoUsername    
+   Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk  appPackage=com.example.myapplication    appActivity=com.example.myapplication.MainActivity
+   AppiumLibrary.Click Element    id=login 
+   AppiumLibrary.Input Text    id=password    abc123
+   Hide Keyboard  
+   AppiumLibrary.Click Element    id=signIn
+   AppiumLibrary.Element Should Contain Text    id=errorText    Please enter Username
+   
+Login_WrongPassword    
+   Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk  appPackage=com.example.myapplication    appActivity=com.example.myapplication.MainActivity
+   AppiumLibrary.Click Element    id=login
+   AppiumLibrary.Input Text    id=username    support@ngendigital.com
+   AppiumLibrary.Input Text    id=password    xyz123
+   Hide Keyboard  
+   AppiumLibrary.Click Element    id=signIn
+   AppiumLibrary.Element Should Contain Text    id=errorText    Invalid Password
+   
+Login_NoPassword    
+   Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk  appPackage=com.example.myapplication    appActivity=com.example.myapplication.MainActivity
+   AppiumLibrary.Click Element    id=login
+   AppiumLibrary.Input Text    id=username    support@ngendigital.com   
+   Hide Keyboard  
+   AppiumLibrary.Click Element    id=signIn
+   AppiumLibrary.Element Should Contain Text    id=errorText    Please enter Password
+   
+Login_NoUsernamePassword     m
+   Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk  appPackage=com.example.myapplication    appActivity=com.example.myapplication.MainActivity
+   AppiumLibrary.Click Element    id=login   
+   AppiumLibrary.Click Element    id=signIn
+   AppiumLibrary.Element Should Contain Text    id=errorText    Please enter Username
+    
+    
+Login_Valid  
+     Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk  appPackage=com.example.myapplication    appActivity=com.example.myapplication.MainActivity
+   AppiumLibrary.Click Element    id=login
+   AppiumLibrary.Input Text    id=username    support@ngendigital.com
+   AppiumLibrary.Input Text    id=password    abc123
+   Hide Keyboard  
+   AppiumLibrary.Click Element    id=signIn
+   AppiumLibrary.Page Should Contain Text    Fly with peace
+   AppiumLibrary.Page Should Contain Element    id=login    
+   
+   
+TC_FromCities    
+    Login
+    Book
+    GetFromCities
+    
+TC_BookFlight
+    Login
+    Book
+    EnterFlightDetails
+    Confirm order
+    Verify Confirmation message
+    
+
+*** Keywords ***
+
+Login   
+   Open Application    http://localhost:4723/wd/hub    platformName=Android    platformVersion=6.0    deviceName=Pixel_3_XL_API_23    app=C:\\Users\\user\\flightApp1.apk  appPackage=com.example.myapplication    appActivity=com.example.myapplication.MainActivity
+   AppiumLibrary.Click Element    id=login
+   AppiumLibrary.Input Text    id=username    support@ngendigital.com
+   AppiumLibrary.Input Text    id=password    abc123
+   Hide Keyboard  
+   AppiumLibrary.Click Element    id=signIn
+   
+   
+Book
+   AppiumLibrary.Click Element    id=book
+   
+GetFromCities
+   AppiumLibrary.Get Text    id=spinnerFrom
+   AppiumLibrary.Click Element     id=spinnerFrom
+   ${count}    AppiumLibrary.Get Matching XPath Count      /hierarchy/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.ListView/android.widget.TextView
+   AppiumLibrary.Get Text         //hierarchy/android.widget.FrameLayout/android.widget.FrameLayout/android.widget.ListView/android.widget.TextView[2]
+   Log to Console     ${count} 
+   
+EnterFlightDetails
+   AppiumLibrary.Click Element     id=spinnerFrom
+   AppiumLibrary.Click Element    //*[@text="Toronto"]
+     
+   AppiumLibrary.Click Element     id=spinnerTo
+   AppiumLibrary.Click Element    //*[@text="Paris"]
+     
+   AppiumLibrary.Click Element     id=spinnerClass
+   AppiumLibrary.Click Element    //*[@text="Economy"]   
+    
+     
+   AppiumLibrary.Click Element    textStartDate
+     
+   AppiumLibrary.Click Element    //android.view.View[@content-desc="04 December 2019"]
+   AppiumLibrary.Click Element    button1
+      
+   AppiumLibrary.Click Element    textEndDate
+     
+   AppiumLibrary.Click Element    //android.view.View[@content-desc="22 December 2019"]
+   AppiumLibrary.Click Element    button1
+     
+   AppiumLibrary.Click Element    radioButtonFlight     
+   AppiumLibrary.Click Element    checkBoxDay
+      
+   AppiumLibrary.Click Element    book_flight
+   
+Confirm order
+   AppiumLibrary.Click Element    price4
+   AppiumLibrary.Click Element    confirm_order
+   
+Verify Confirmation message
+   #AppiumLibrary.Element Should Contain Text     checkedTextView    Your flight is booked. Reservation number is
+   #Matches 4 characters followed by 4 digits, e.g. ABCD1234, xYzq1234, etc.
+   AppiumLibrary.Element Attribute Should Match     id=checkedTextView    text    Your flight is booked. Reservation number is \\w{4}\\d{4}    regexp=True
+   #Matches any 8 characters, e.g. 11111111, abc123d4, etc.
+   AppiumLibrary.Element Attribute Should Match     id=checkedTextView    text    Your flight is booked. Reservation number is \.{8}    regexp=True
+   #Should not start with a digit, e.g. 8CDXE123 will fail
+   AppiumLibrary.Element Attribute Should Match     id=checkedTextView    text    Your flight is booked. Reservation number is [^\\d]\\w+    regexp=True
+   #Should end with a digit, e.g. cd5, AEX5C5AB1
+   AppiumLibrary.Element Attribute Should Match     id=checkedTextView    text    Your flight is booked. Reservation number is \.*\\d$    regexp=True 

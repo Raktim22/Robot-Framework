@@ -1,0 +1,130 @@
+Microsoft Windows [Version 10.0.17763.107]
+(c) 2018 Microsoft Corporation. All rights reserved.
+
+C:\Users\user>ride.py
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python37\lib\site-packages\robotide\__init__.py", line 45, in <module>
+    import wx
+ModuleNotFoundError: No module named 'wx'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python37\Scripts\ride.py", line 21, in <module>
+    from robotide import main
+  File "C:\Users\user\AppData\Local\Programs\Python\Python37\lib\site-packages\robotide\__init__.py", line 48, in <module>
+    if "no appropriate 64-bit architecture" in e.message.lower() and \
+AttributeError: 'ModuleNotFoundError' object has no attribute 'message'
+
+C:\Users\user>cd C:\Program Files\Python37\
+
+C:\Program Files\Python37>dir
+ Volume in drive C has no label.
+ Volume Serial Number is 5C63-27A3
+
+ Directory of C:\Program Files\Python37
+
+06/20/2019  09:42 PM    <DIR>          .
+06/20/2019  09:42 PM    <DIR>          ..
+06/01/2019  02:31 PM    <DIR>          Lib
+06/20/2019  09:30 PM    <DIR>          RIDE-master
+05/28/2019  11:14 PM    <DIR>          robotframework-master
+06/01/2019  02:29 PM    <DIR>          Scripts
+05/28/2019  11:32 PM    <DIR>          SeleniumLibrary-master
+               0 File(s)              0 bytes
+               7 Dir(s)  431,969,759,232 bytes free
+
+C:\Program Files\Python37>cd Scripts
+
+C:\Program Files\Python37\Scripts>dir
+ Volume in drive C has no label.
+ Volume Serial Number is 5C63-27A3
+
+ Directory of C:\Program Files\Python37\Scripts
+
+06/01/2019  02:29 PM    <DIR>          .
+06/01/2019  02:29 PM    <DIR>          ..
+05/28/2019  11:49 PM         8,587,264 chromedriver.exe
+05/28/2019  11:14 PM               448 rebot-script.py
+05/28/2019  11:14 PM            74,752 rebot.exe
+05/28/2019  11:14 PM               448 robot-script.py
+05/28/2019  11:14 PM            74,752 robot.exe
+               5 File(s)      8,737,664 bytes
+               2 Dir(s)  431,969,759,232 bytes free
+
+C:\Program Files\Python37\Scripts>cd C:\Users\user\AppData\Roaming\Python\Scripts
+
+C:\Users\user\AppData\Roaming\Python\Scripts>pip install -U wxPython
+Fatal error in launcher: Unable to create process using '"c:\program files\python37\python.exe"  "C:\Users\user\AppData\Roaming\Python\Scripts\pip.exe" install -U wxPython'
+
+C:\Users\user\AppData\Roaming\Python\Scripts>dir
+ Volume in drive C has no label.
+ Volume Serial Number is 5C63-27A3
+
+ Directory of C:\Users\user\AppData\Roaming\Python\Scripts
+
+05/28/2019  11:55 PM    <DIR>          .
+05/28/2019  11:55 PM    <DIR>          ..
+05/28/2019  11:49 PM         8,587,264 chromedriver.exe
+05/28/2019  10:53 PM           102,777 easy_install-3.7.exe
+05/28/2019  10:53 PM           102,777 easy_install.exe
+05/28/2019  10:53 PM           102,759 pip.exe
+05/28/2019  10:53 PM           102,759 pip3.7.exe
+05/28/2019  10:53 PM           102,759 pip3.exe
+05/28/2019  11:14 PM               448 rebot-script.py
+05/28/2019  11:14 PM            74,752 rebot.exe
+05/28/2019  11:14 PM               448 robot-script.py
+05/28/2019  11:14 PM            74,752 robot.exe
+              10 File(s)      9,251,495 bytes
+               2 Dir(s)  431,894,331,392 bytes free
+
+C:\Users\user\AppData\Roaming\Python\Scripts>python -m pip install -U wxPython
+Collecting wxPython
+  Downloading https://files.pythonhosted.org/packages/d0/8e/2c72bc3624e5cee50aa94f8ae8756bc1c3aec96e8d456b6aa1242e92e9e8/wxPython-4.0.6-cp37-cp37m-win_amd64.whl (22.9MB)
+    100% |¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦| 22.9MB 512kB/s
+Collecting numpy (from wxPython)
+  Downloading https://files.pythonhosted.org/packages/ce/61/be72eee50f042db3acf0b1fb86650ad36d6c0d9be9fc29f8505d3b9d6baa/numpy-1.16.4-cp37-cp37m-win_amd64.whl (11.9MB)
+    100% |¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦| 11.9MB 1.0MB/s
+Collecting pillow (from wxPython)
+  Downloading https://files.pythonhosted.org/packages/40/f2/a424d4d5dd6aa8c26636969decbb3da1c01286d344e71429b1d648bccb64/Pillow-6.0.0-cp37-cp37m-win_amd64.whl (2.0MB)
+    100% |¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦| 2.0MB 1.7MB/s
+Requirement already satisfied, skipping upgrade: six in c:\users\user\appdata\roaming\python\python37\site-packages (from wxPython) (1.12.0)
+robotframework-ride 1.7.4b1.dev1 requires Pygments, which is not installed.
+robotframework-ride 1.7.4b1.dev1 requires PyPubSub, which is not installed.
+robotframework-ride 1.7.4b1.dev1 requires Pywin32, which is not installed.
+Installing collected packages: numpy, pillow, wxPython
+Successfully installed numpy-1.16.4 pillow-6.0.0 wxPython-4.0.6
+You are using pip version 19.0.3, however version 19.1.1 is available.
+You should consider upgrading via the 'python -m pip install --upgrade pip' command.
+
+C:\Users\user\AppData\Roaming\Python\Scripts>python -m pip install -U Pygments
+Collecting Pygments
+  Downloading https://files.pythonhosted.org/packages/5c/73/1dfa428150e3ccb0fa3e68db406e5be48698f2a979ccbcec795f28f44048/Pygments-2.4.2-py2.py3-none-any.whl (883kB)
+    100% |¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦| 890kB 2.6MB/s
+robotframework-ride 1.7.4b1.dev1 requires PyPubSub, which is not installed.
+robotframework-ride 1.7.4b1.dev1 requires Pywin32, which is not installed.
+Installing collected packages: Pygments
+Successfully installed Pygments-2.4.2
+You are using pip version 19.0.3, however version 19.1.1 is available.
+You should consider upgrading via the 'python -m pip install --upgrade pip' command.
+
+C:\Users\user\AppData\Roaming\Python\Scripts>python -m pip install -U PyPubSub
+Collecting PyPubSub
+  Downloading https://files.pythonhosted.org/packages/1a/41/a0aceb552d8ec63bb1e8223d130f9dd0f736470036d75d708183b104a2cb/Pypubsub-4.0.3-py3-none-any.whl (61kB)
+    100% |¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦| 61kB 660kB/s
+robotframework-ride 1.7.4b1.dev1 requires Pywin32, which is not installed.
+Installing collected packages: PyPubSub
+Successfully installed PyPubSub-4.0.3
+You are using pip version 19.0.3, however version 19.1.1 is available.
+You should consider upgrading via the 'python -m pip install --upgrade pip' command.
+
+C:\Users\user\AppData\Roaming\Python\Scripts>python -m pip install -U Pywin32
+Collecting Pywin32
+  Downloading https://files.pythonhosted.org/packages/a3/8a/eada1e7990202cd27e58eca2a278c344fef190759bbdc8f8f0eb6abeca9c/pywin32-224-cp37-cp37m-win_amd64.whl (9.0MB)
+    100% |¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦¦| 9.1MB 1.3MB/s
+Installing collected packages: Pywin32
+Successfully installed Pywin32-224
+You are using pip version 19.0.3, however version 19.1.1 is available.
+You should consider upgrading via the 'python -m pip install --upgrade pip' command.
+
+C:\Users\user\AppData\Roaming\Python\Scripts>
